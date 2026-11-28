@@ -2,7 +2,9 @@ var list = {
 
 	"About": {
 		"Ssentongo Simon Peter": [
-			[ "Introduction", "manual/SSP001JS/Who-is-SSP" ],
+			[ "Introduction", "manual/SSP001JS/Introduction" ],
+			[ "Who is SSP", "manual/SSP001JS/Who-is-SSP" ],
+
 			[ "SSP OS Project", "manual/SSPOSF/sspos" ],
 			[ "SSP AI Project", "manual/SSP001AI/sspai0" ]
 		]
@@ -119,7 +121,10 @@ var list = {
 			[ "3d using threejs ssp obj", "manual/SSP001JS/3d-using-threejs-ssp-obj"],
 			[ "3d using threejs ssp obj mtl", "manual/SSP001JS/3d-using-threejs-ssp-obj-mtl" ],
 			[ "3d using threejs loader json blender", "manual/SSP001JS/3d-using-threejs-loader-json-blender"],
-			[ "3d tour", "manual/SSP001JS/3d-tour"]
+			[ "3d tour", "manual/SSP001JS/3d-tour"],
+			
+			[ "Video Player With Playlist", "manual/SSP001JS/Video-Player-With-Playlist"]
+			
 		],
 		"Flash Action Script": [
 			[ "Flash Player", "manual/SSP001AS/Flash-Action-Script-Media-Player" ]
@@ -150,9 +155,6 @@ var list = {
 		],
 		"Security": [
 			[ "Security guard notes", "manual/SSP001SECURITY/Security-guard-notes" ]
-		],
-		"SSP CORPORATE": [
-			[ "Website Template", "manual/SSP001CORPORATE/index" ]
 		]
 		}
 
