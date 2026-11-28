@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTML5 Video Player with Playlist</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #121212;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .player-container {
+      display: flex;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      width: 100%;
+      background: #1e1e1e;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Main Video Area */
+    .main-video-section {
+      flex: 2;
+      min-width: 300px;
+      background: #000;
+      display: flex;
+      flex-direction: column;
+    }
+
+    video {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+    }
+
+    .video-title {
+      padding: 15px 20px;
+      font-size: 1.2rem;
+      background: #1e1e1e;
+      border-top: 1px solid #2c2c2c;
+    }
+
+    /* Playlist Sidebar */
+    .playlist-section {
+      flex: 1;
+      min-width: 260px;
+      max-height: 280px;
+      overflow-y: auto;
+      border-left: 1px solid #2c2c2c;
+    }
+
+    .playlist-header {
+      padding: 15px;
+      font-weight: bold;
+      background: #252525;
+      border-bottom: 1px solid #2c2c2c;
+    }
+
+    .playlist-list {
+      list-style: none;
+    }
+
+    .playlist-item {
+      padding: 15px;
+      border-bottom: 1px solid #2c2c2c;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background 0.2s;
+    }
+
+    .playlist-item:hover {
+      background: #2a2a2a;
+    }
+
+    .playlist-item.active {
+      background: #0056b3;
+      font-weight: bold;
+    }
+
+    .duration {
+      font-size: 0.85rem;
+      color: #aaa;
+    }
+
+    .playlist-item.active .duration {
+      color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="player-container">
+    <!-- Video Display -->
+    <div class="main-video-section">
+      <video id="videoPlayer" controls></video>
+      <div class="video-title" id="currentTitle">Loading...</div>
+    </div>
+
+    <!-- Playlist -->
+    <div class="playlist-section">
+      <div class="playlist-header">Up Next</div>
+      <ul class="playlist-list" id="playlist"></ul>
+    </div>
+  </div>
+
+  <script>
+    // 1. Define your video playlist here
+    const videos = [
+      {
+        title: "MikeOS",
+        src: "videos/MikeOS.mp4",
+        duration: "08:30"
+      },
+      {
+        title: "LEGO Technic 8440_ Formula Flash - building instructions",
+        src: "videos/LEGO Technic 8440_ Formula Flash - building instructions.mp4",
+        duration: "08:30"
+      },
+      {
+        title: "SSP01",
+        src: "videos/SSP01.mp4",
+        duration: "08:30"
+      },
+      {
+        title: "Bridge01.mp4",
+        src: "videos/Bridge01.mp4",
+        duration: "10:53"
+      }
+    ];
+
+    const videoPlayer = document.getElementById("videoPlayer");
+    const currentTitle = document.getElementById("currentTitle");
+    const playlistEl = document.getElementById("playlist");
+    let currentIndex = 0;
+
+    // 2. Render the playlist items in the HTML
+    function renderPlaylist() {
+      playlistEl.innerHTML = "";
+      videos.forEach((video, index) => {
+        const li = document.createElement("li");
+        li.className = "playlist-item" + (index === currentIndex ? " active" : "");
+        li.innerHTML = `
+          <span>${video.title}</span>
+          <span class="duration">${video.duration}</span>
+        `;
+        li.addEventListener("click", () => loadVideo(index, true));
+        playlistEl.appendChild(li);
+      });
+    }
+
+    // 3. Load and optionally auto-play a video by index
+    function loadVideo(index, autoPlay = false) {
+      currentIndex = index;
+      videoPlayer.src = videos[currentIndex].src;
+      currentTitle.textContent = videos[currentIndex].title;
+      
+      // Update active class in playlist
+      document.querySelectorAll(".playlist-item").forEach((item, idx) => {
+        item.classList.toggle("active", idx === currentIndex);
+      });
+
+      if (autoPlay) {
+        videoPlayer.play();
+      }
+    }
+
+    // 4. Auto-advance to the next video when the current one finishes
+    videoPlayer.addEventListener("ended", () => {
+      if (currentIndex + 1 < videos.length) {
+        loadVideo(currentIndex + 1, true);
+      }
+    });
+
+    // Initialize player
+    renderPlaylist();
+    loadVideo(0, false);
+  </script>
+
+</body>
+</html>
